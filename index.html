@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyDisk Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="app-header">
+        <div class="header-content">
+            <h1>💾 EasyDisk Manager</h1>
+            <p class="version">v1.0.0</p>
+        </div>
+        <div class="admin-status" id="adminStatus">
+            <span class="status-dot"></span>
+            <span class="status-text">Checking privileges...</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <button class="btn btn-primary" id="refreshBtn">
+                <span class="btn-icon">🔄</span>
+                Refresh Disks
+            </button>
+            <button class="btn btn-success" id="createPartBtn">
+                <span class="btn-icon">✅</span>
+                Create Partition
+            </button>
+            <button class="btn btn-danger" id="deletePartBtn" disabled>
+                <span class="btn-icon">❌</span>
+                Delete Partition
+            </button>
+            <button class="btn btn-warning" id="resizePartBtn" disabled>
+                <span class="btn-icon">🔁</span>
+                Resize Partition
+            </button>
+            <button class="btn btn-info" id="mergePartBtn" disabled>
+                <span class="btn-icon">🔀</span>
+                Merge Partitions
+            </button>
+        </div>
+
+        <!-- Disks Container -->
+        <div class="disks-container" id="disksContainer">
+            <div class="loading">
+                <div class="spinner"></div>
+                <p>Loading disk information...</p>
+            </div>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div class="status-message" id="statusMessage">
+                Ready
+            </div>
+            <div class="progress-container" id="progressContainer" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="progress-text" id="progressText">0%</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for Create Partition -->
+    <div class="modal" id="createModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Partition</h2>
+                <button class="modal-close" id="createModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="diskSelect">Select Disk:</label>
+                    <select id="diskSelect" class="form-control">
+                        <option value="">-- Select Disk --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="partSize">Size (GB):</label>
+                    <input type="number" id="partSize" class="form-control" min="1" placeholder="e.g., 50">
+                </div>
+                <div class="form-group">
+                    <label for="fileSystem">File System:</label>
+                    <select id="fileSystem" class="form-control">
+                        <option value="NTFS">NTFS</option>
+                        <option value="FAT32">FAT32</option>
+                        <option value="exFAT">exFAT</option>
+                        <option value="ext4">ext4 (Linux)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="createCancelBtn">Cancel</button>
+                <button class="btn btn-success" id="createConfirmBtn">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Resize Partition -->
+    <div class="modal" id="resizeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Resize Partition</h2>
+                <button class="modal-close" id="resizeModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Current Partition:</label>
+                    <p id="resizePartitionInfo" class="info-text"></p>
+                </div>
+                <div class="form-group">
+                    <label for="newSize">New Size (GB):</label>
+                    <input type="number" id="newSize" class="form-control" min="1" placeholder="e.g., 100">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="resizeCancelBtn">Cancel</button>
+                <button class="btn btn-warning" id="resizeConfirmBtn">Resize</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Warning Banner -->
+    <div class="warning-banner">
+        <strong>⚠️ Warning:</strong> Disk partitioning operations can result in data loss. Always backup important data before proceeding.
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

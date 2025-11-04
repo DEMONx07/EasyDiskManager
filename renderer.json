@@ -1,0 +1,53 @@
+{
+  "name": "easydisk-manager",
+  "version": "1.0.0",
+  "description": "Easy-to-use disk partitioning tool with graphical interface",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win",
+    "build:linux": "electron-builder --linux",
+    "build:all": "electron-builder -mwl"
+  },
+  "keywords": [
+    "disk",
+    "partition",
+    "manager",
+    "electron"
+  ],
+  "author": "EasyDisk Team",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^27.0.0",
+    "electron-builder": "^24.6.4"
+  },
+  "build": {
+    "appId": "com.easydisk.manager",
+    "productName": "EasyDisk Manager",
+    "icon": "assets/icon.png",
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "requestedExecutionLevel": "requireAdministrator"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "files": [
+      "**/*",
+      "!README.md",
+      "!.gitignore"
+    ]
+  }
+}
